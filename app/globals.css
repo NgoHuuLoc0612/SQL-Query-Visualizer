@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 94%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 94%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 94%;
+    --primary: 199 89% 52%;
+    --primary-foreground: 222 47% 8%;
+    --secondary: 222 47% 16%;
+    --secondary-foreground: 210 40% 94%;
+    --muted: 222 47% 14%;
+    --muted-foreground: 210 30% 55%;
+    --accent: 199 89% 40%;
+    --accent-foreground: 210 40% 94%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 40% 18%;
+    --input: 222 47% 14%;
+    --ring: 199 89% 52%;
+    --radius: 0.5rem;
+    
+    /* SQL Visualizer specific */
+    --node-bg: 222 47% 13%;
+    --node-border: 222 40% 22%;
+    --edge-color: 199 60% 45%;
+    --canvas-bg: 222 47% 6%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  /* Monaco editor theme fixes */
+  .monaco-editor-wrapper {
+    @apply rounded-lg overflow-hidden border border-border;
+  }
+  .monaco-editor-wrapper .monaco-editor {
+    padding: 8px 0;
+  }
+
+  /* React Flow customizations */
+  .react-flow__background {
+    background-color: hsl(var(--canvas-bg)) !important;
+  }
+  .react-flow__minimap {
+    background-color: hsl(var(--card)) !important;
+    border: 1px solid hsl(var(--border));
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .react-flow__controls {
+    @apply border border-border rounded-lg overflow-hidden shadow-lg;
+    background: hsl(var(--card)) !important;
+  }
+  .react-flow__controls-button {
+    background: hsl(var(--card)) !important;
+    border-bottom: 1px solid hsl(var(--border)) !important;
+    color: hsl(var(--foreground)) !important;
+    fill: hsl(var(--foreground)) !important;
+  }
+  .react-flow__controls-button:hover {
+    background: hsl(var(--secondary)) !important;
+  }
+  .react-flow__edge-path {
+    stroke: hsl(var(--edge-color));
+    stroke-width: 2;
+  }
+  .react-flow__edge.selected .react-flow__edge-path,
+  .react-flow__edge:hover .react-flow__edge-path {
+    stroke: hsl(var(--primary));
+    stroke-width: 2.5;
+  }
+  .react-flow__handle {
+    background: hsl(var(--primary)) !important;
+    border: 2px solid hsl(var(--background)) !important;
+    width: 8px !important;
+    height: 8px !important;
+  }
+  
+  /* SQL node animations */
+  .sql-node {
+    animation: node-appear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .sql-node:nth-child(1) { animation-delay: 0ms; }
+  .sql-node:nth-child(2) { animation-delay: 80ms; }
+  .sql-node:nth-child(3) { animation-delay: 160ms; }
+  .sql-node:nth-child(4) { animation-delay: 240ms; }
+  .sql-node:nth-child(5) { animation-delay: 320ms; }
+  
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.05) 50%, transparent 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.4);
+  }
+  .glow-primary-hover:hover {
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.5);
+    transition: box-shadow 0.3s ease;
+  }
+  
+  /* Code block */
+  .code-block {
+    @apply font-mono text-sm bg-background/80 border border-border rounded-md p-4;
+    tab-size: 2;
+  }
+  
+  /* Panel resize handle */
+  .resize-handle {
+    @apply w-1 cursor-col-resize bg-border hover:bg-primary transition-colors;
+    position: relative;
+  }
+  .resize-handle::after {
+    content: '';
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: 0;
+    bottom: 0;
+  }
+
+  /* AI Thinking animation */
+  .ai-thinking-dot {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  .ai-thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+  .ai-thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+}
+
+@keyframes node-appear {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
